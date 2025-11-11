@@ -31,7 +31,6 @@ from .utils.torch_utils import (
     crop_to_bandwidth_limit_torch,
 )
 from hankel import HankelTransform
-import pyms
 
 # List of letters for each orbital, used to convert between orbital angular
 # momentum quantum number ell and letter

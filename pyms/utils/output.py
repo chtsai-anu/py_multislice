@@ -8,12 +8,13 @@ import numpy as np
 import png
 import h5py
 from PIL import Image
-import pyms
-
 from .. import _float, _int, _uint
+from .numpy_utils import renormalize
 
 
-def rgb_composite_colormap(result, labels=None, renormalize=True, ax=None):
+def rgb_composite_colormap(
+    result, labels=None, renormalize_data=True, ax=None
+):
     """
     Creates an RGB (Red, Green, Blue) composite colormap from the given result
     array, optionally renormalizes the data, and includes a legend with
@@ -29,7 +30,7 @@ def rgb_composite_colormap(result, labels=None, renormalize=True, ax=None):
     labels (list of str, optional): A list of strings for labeling the channels
                                     in the legend. If provided, it should have
                                     a length matching the number of channels.
-    renormalize (bool, optional): A boolean flag indicating whether to
+    renormalize_data (bool, optional): A boolean flag indicating whether to
                                 renormalize the image data. Default is True.
     ax (matplotlib.axes.Axes, optional): An existing matplotlib axes to plot
                                 on. If None, a new figure and axes are created.
@@ -60,11 +61,11 @@ def rgb_composite_colormap(result, labels=None, renormalize=True, ax=None):
         fig, ax = plt.subplots()
 
     # Renormalize the image data if the renormalize flag is True
-    if renormalize:
+    if renormalize_data:
         for i in range(3):
-            rgb[..., i] = pyms.utils.renormalize(rgb[..., i])
+            rgb[..., i] = renormalize(rgb[..., i])
     else:
-        rgb = pyms.utils.renormalize(rgb)
+        rgb = renormalize(rgb)
 
     # Display the composite image using the RGB data
     ax.imshow(rgb)
@@ -93,7 +94,7 @@ def composite_colormap(
         ax.imshow(np.zeros_like(result[0]), vmax=1, vmin=0)
 
     for i, r in enumerate(result):
-        ax.imshow(r, cmap=cmaps[i], alpha=pyms.utils.renormalize(r))
+        ax.imshow(r, cmap=cmaps[i], alpha=renormalize(r))
 
     from matplotlib.lines import Line2D
 
